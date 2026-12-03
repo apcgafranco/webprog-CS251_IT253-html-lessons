@@ -170,3 +170,26 @@ img {
   max-width: 100%;
   object-fit: cover;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+.menu li {
+  padding: 0;
+}
+
+.menu a {
+  color: var(--beige);
+  display: block;
+  padding: 8px 12px;
+  text-decoration: none;
+}
+
+.menu li:hover {
+  background: var(--maroon-dark);
+}
+
+.section {
+  scroll-margin-top: 16px;
+}
