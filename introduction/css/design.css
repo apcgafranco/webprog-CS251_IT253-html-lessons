@@ -1,0 +1,172 @@
+:root {
+  --maroon: #800000;
+  --maroon-dark: #5c0000;
+  --beige: #f5f0e1;
+  --beige-dark: #e6dcc3;
+  --text: #2e2a26;
+}
+
+body {
+  background: var(--beige);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+p, li, td, th {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--maroon);
+}
+
+#WebCustom {
+  background: var(--beige-dark);
+  border-left: 5px solid var(--maroon);
+  margin: 20px auto 10px;
+  max-width: 900px;
+  padding: 12px 16px;
+}
+
+button {
+  background: var(--maroon);
+  border: none;
+  border-radius: 4px;
+  color: var(--beige);
+  cursor: pointer;
+  display: block;
+  font-family: inherit;
+  font-size: 1rem;
+  margin: 0 auto 20px;
+  padding: 8px 18px;
+}
+
+button:hover {
+  background: var(--maroon-dark);
+}
+
+#page {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 0 16px 40px;
+}
+
+#page > h1 {
+  color: var(--maroon);
+  text-align: center;
+}
+
+.grid-container {
+  gap: 8px;
+}
+
+.grid-container > div {
+  border-radius: 4px;
+}
+
+.header {
+  background: var(--maroon);
+  color: var(--beige);
+}
+
+.menu {
+  background: transparent;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  background: var(--maroon);
+  border-radius: 4px;
+  color: var(--beige);
+  margin-bottom: 6px;
+  padding: 8px 12px;
+}
+
+.menu li:hover {
+  background: var(--maroon-dark);
+}
+
+.content {
+  background: #fffaf0;
+  border: 1px solid var(--beige-dark);
+  padding: 8px 16px;
+}
+
+.content h1 {
+  color: var(--maroon);
+}
+
+.facts {
+  background: var(--beige-dark);
+  border: 1px solid var(--maroon);
+  padding: 8px 16px;
+}
+
+.facts h2 {
+  color: var(--maroon);
+}
+
+.footer {
+  background: var(--maroon-dark);
+  color: var(--beige);
+  text-align: center;
+}
+
+.section {
+  background: #fffaf0;
+  border: 1px solid var(--beige-dark);
+  border-radius: 6px;
+  margin: 16px 0;
+  padding: 12px 20px;
+}
+
+.section h2,
+#aboutme h2 {
+  border-bottom: 2px solid var(--maroon);
+  color: var(--maroon);
+  padding-bottom: 4px;
+}
+
+.highlight {
+  color: var(--maroon);
+  font-weight: bold;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  background: var(--maroon);
+  color: var(--beige);
+  padding: 8px;
+  text-align: left;
+}
+
+td {
+  background: var(--beige);
+  padding: 8px;
+}
+
+th, td {
+  border: 1px solid var(--maroon);
+}
+
+img {
+  border: 3px solid var(--maroon);
+  border-radius: 6px;
+  height: 220px;
+  margin: 4px;
+  max-width: 100%;
+  object-fit: cover;
+}
