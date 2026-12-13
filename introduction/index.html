@@ -1,126 +1,109 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>Introduction - Franco, Gian Luis</title>
-  <link rel="stylesheet" href="css/rwd.css?version=0.2">
-  <link rel="stylesheet" href="css/design.css">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/welcome.css?v=6">
-  <script src="js/welcome.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/design.css?v=1">
+  <link rel="stylesheet" href="css/welcome.css">
+  <script src="js/welcome.js" defer></script>
 </head>
 
-<body> 
+<body>
+  <nav class="topnav">
+    <div><a href="#education">education</a><a href="#course">course</a><a href="#experience">experience</a></div>
+    <div><a href="#hobbies">hobbies</a><a href="#goals">goals</a><a href="#socials">socials</a></div>
+  </nav>
 
-  <p id="WebCustom">Personal Customize.</p>
-  <button type="button" onclick="randomHobby()">Pick a hobby</button>
+  <header id="page" class="hero">
+    <div class="vinyl v1"></div>
+    <img class="hero-photo" src="gym.jpeg" alt="Me at the gym">
+    <h1 class="hero-title">Gian Franco</h1>
+    <p class="hero-blurb">Computer Science student at Asia Pacific College. I love coding and figuring out ways to create new things.</p>
+    <aside class="know">
+      <h3>Know me?</h3>
+      <button type="button" id="knowBtn" onclick="knowMore()">Know more</button>
+      <ul id="know-list"></ul>
+    </aside>
+  </header>
+
+  <section id="aboutme" class="split light">
+    <img src="movie.jpeg" alt="In the Movies">
+    <div class="panel">
+      <h2 class="outline">About me</h2>
+      <p>Hey! My name is <span class="highlight">Gian Franco</span>, I am a COMPSCI student from the school <a href="https://www.apc.edu.ph" target="_blank">APC</a>. I love coding and figuring out ways to create new things.</p>
+      <p>I've been in college for <b id="years">2</b> year(s).</p>
+      <h3>Facts</h3>
+      <ul>
+        <li>I have a beautiful Girlfriend</li>
+        <li>PND till death</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education" class="block dark">
+    <h2 class="outline">Education</h2>
+    <table>
+      <tr><th>Level</th><th>School</th></tr>
+      <tr><td>Middle School to High School</td><td>Maddalena Starace School</td></tr>
+      <tr><td>Senior High School</td><td>Asia Pacific College</td></tr>
+      <tr><td>College</td><td>Asia Pacific College</td></tr>
+    </table>
+    <h3>Achievements</h3>
+    <ul><li>Honors in High School</li></ul>
+  </section>
+
+  <section class="duo light">
+    <div id="course">
+      <h2 class="outline">Course</h2>
+      <p class="statement">Computer Science</p>
+    </div>
+    <div id="experience">
+      <h2 class="outline">IT Experience</h2>
+      <ol class="nums">
+        <li>Coded games</li>
+        <li>Created a few sites</li>
+        <li>Created apps</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="hobbies" class="split dark rev">
+    <div class="vinyl v2"></div>
+    <div class="panel">
+      <h2 class="outline">Hobbies</h2>
+      <ol class="nums">
+        <li>Gym</li>
+        <li>Playing the guitar</li>
+        <li>Boxing</li>
+        <li>Muay Thai</li>
+      </ol>
+    </div>
+    <img src="music.jpeg" alt="Listening to Music">
+  </section>
+
+  <section id="goals" class="block light">
+    <h2 class="outline">Goals</h2>
+    <p class="statement">To become successful and live life to the fullest while being happy and fulfilled with how I am and how I live.</p>
+  </section>
+
+  <section id="gallery" class="block dark">
+    <h2 class="outline">Gallery</h2>
+    <div class="gallery">
+      <img src="gym.jpeg" alt="Me at the gym">
+      <img src="movie.jpeg" alt="In the Movies">
+      <img src="music.jpeg" alt="Listening to Music">
+    </div>
+  </section>
+
+  <footer id="socials" class="block foot">
+    <h2 class="outline">Find me online</h2>
+    <div class="social-links">
+      <a class="social-btn" href="https://www.instagram.com/gianluiis_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="social-btn" href="https://open.spotify.com/user/316j7vspgasvuxfdpr57xjaixsfq" target="_blank" rel="noopener noreferrer">Spotify</a>
+    </div>
+  </footer>
+
   <script src="js/customize.js"></script>
-
-  <div id="page"> 
-
-<h1>Personal Profile Web page </h1> 
-
-<div class="grid-container">
-
-<div class="header"><h1>Gian Franco</h1></div>
-
-<div class="menu">
-  <ul>
-    <li><a href="#course">Course</a></li>
-    <li><a href="#experience">IT Experience</a></li>
-    <li><a href="#hobbies">Hobbies</a></li>
-    <li><a href="#goals">Goals</a></li>
-  </ul>
-</div>
-
-<div class="content">
-  <h1>Interested?</h1>
-  <p>Scroll down to learn more</p>
-</div>  
-
-<div class="facts">
-  <h2>Facts:</h2>
-  <ul>
-    <li>I have a beautiful Girlfriend</li>
-    <li>PND till death</li>
-  </ul>
-</div>
-
-<div class="footer"><p>Resize the browser window to see the responsive effect.</p></div>
-  
-</div>
-
-<div id="aboutme" class="section"> 
-  <h2>About Me:</h2> 
-  <p>Hey! My name is <span class="highlight">Gian Franco</span>, I am a COMPSCI Student from the school <a href="https://www.apc.edu.ph" target="_blank"> APC</a>. I love coding and figuring out ways to create new things.</p>  
-
-</div> 
-
-    <div class="section">  
-      <h2>Education / Achievements</h2>  
-      <table border="1">  
-
-        <tr>  
-          <th>Level</th>  
-          <th>School</th>  
-        </tr>  
-
-        <tr>  
-          <td>Middle School to High School</td>  
-          <td>Maddalena Starace School</td>  
-        </tr>  
-
-        <tr>  
-          <td>Senior High School</td>  
-          <td>Asia Pacific College</td>  
-        </tr>  
-        <tr>  
-          <td>College</td>  
-          <td>Asia Pacific College</td>  
-        </tr>  
-      </table>  
-
-      <h3>Achievements</h3>  
-      <ul>  
-        <li>Honors in High School</li>  
-      </ul>  
-    </div>  
-
-    <div id="course" class="section">  
-    <h2>Course</h2>
-      <p>Computer Science</p>  
-    </div>  
-
-    <div id="experience" class="section">  
-      <h2>IT Experience</h2>
-      <ol>  
-        <li>Coded games</li>  
-        <li>Created a few sites</li>  
-        <li>Created apps</li>  
-      </ol>  
-    </div>  
-
-    <div id="hobbies" class="section">  
-      <h2>Hobbies / Interests</h2>
-      <ul>  
-        <li>Gym</li>  
-        <li>Playing the guitar</li>  
-        <li>Boxing</li>  
-        <li>Muay Thai</li>  
-      </ul>  
-    </div>  
-
-    <div id="goals" class="section">  
-      <h2>Goals in Life / Dream</h2>
-      <p>To become successful and live life to the fullest while being happy and fulfilled with how I am and how I live.</p>   
-    </div>  
-
-<div class="section">  
-  <h2>Picture Gallery</h2>  
-  <img src="gym.jpeg" alt="Me at the gym" width="300">  
-  <img src="movie.jpeg" alt="In the Movies" width="300">  
-  <img src="music.jpeg" alt="Listening to Music" width="300">  
-</div> 
-
-  </div> 
-</body> 
-</html> 
+</body>
+</html>

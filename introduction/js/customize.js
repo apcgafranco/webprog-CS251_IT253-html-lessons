@@ -2,7 +2,7 @@ const me = {
   name: "Gian Franco",
   school: "Asia Pacific College",
   course: "Computer Science",
-  hobbies: ["Gym", "Playing the guitar", "Boxing", "Muay Thai"]
+  facts: ["Hobbies: Gym", "Likes: Music", "Likes: Lifting", "Likes: Boxing"]
 };
 
 class Student {
@@ -16,13 +16,21 @@ class Student {
 }
 
 const myStudent = new Student(me.name, 2024);
+document.getElementById("years").textContent = myStudent.yearsStudying();
 
-document.getElementById("WebCustom").innerHTML =
-  "My name is " + me.name + ", I study " + me.course + " at " + me.school + ". " +
-  "I've been in college for " + myStudent.yearsStudying() + " year(s).";
-
-function randomHobby() {
-  const index = Math.floor(Math.random() * me.hobbies.length);
-  document.getElementById("WebCustom").innerHTML +=
-    "<br>Recent hobby: " + me.hobbies[index];
+// "Know more" reveals one more line each click
+let shown = 0;
+function knowMore() {
+  const list = document.getElementById("know-list");
+  const btn = document.getElementById("knowBtn");
+  if (shown < me.facts.length) {
+    const li = document.createElement("li");
+    li.textContent = me.facts[shown];
+    list.appendChild(li);
+    shown++;
+  }
+  if (shown === me.facts.length) {
+    btn.textContent = "That's me";
+    btn.disabled = true;
+  }
 }
