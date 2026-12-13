@@ -1,3 +1,5 @@
+const IMG = "img/";
+
 const welcomeHTML = `
   <div id="welcome-screen">
     <img class="w-img w-vinyl" src="${IMG}vinyl.png" alt="">
