@@ -7,11 +7,33 @@
   <link rel="stylesheet" href="css/design.css?v=1">
   <link rel="stylesheet" href="css/welcome.css">
   <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/welcome.js" defer></script>
 </head>
 
 <body>
   <div id="app">
+    <div
+      v-if="showWelcome"
+      id="welcome-screen"
+      :class="{ 'slide-out': isSlidingOut }"
+    >
+      <img
+        v-for="(item, i) in welcomeImages"
+        :key="i"
+        :class="['w-img', item.className]"
+        :src="item.src"
+        alt=""
+      >
+
+      <div class="welcome-content">
+        <p class="welcome-small">Press play</p>
+        <h1>Welcome to my page</h1>
+        <div class="welcome-divider"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="welcome-sub">I'm <b>{{ profile.name }}</b>, a {{ profile.course }} student at {{ profile.school }}. Come take a look around.</p>
+        <button type="button" id="welcomeBtn" @click="enterSite">Welcome</button>
+      </div>
+    </div>
+
     <nav class="topnav">
       <div><a href="#education">education</a><a href="#course">course</a><a href="#experience">experience</a></div>
       <div><a href="#hobbies">hobbies</a><a href="#goals">goals</a><a href="#socials">socials</a></div>
@@ -116,7 +138,5 @@
       </div>
     </footer>
   </div>
-
-  <script src="js/customize.js"></script>
 </body>
 </html>
