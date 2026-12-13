@@ -29,6 +29,7 @@ createApp({
       isSlidingOut.value = true;
       setTimeout(() => {
         showWelcome.value = false;
+        isSlidingOut.value = false;
         document.body.classList.remove("locked");
       }, 900);
     }
