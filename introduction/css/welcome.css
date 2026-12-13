@@ -64,7 +64,7 @@ body.locked { overflow: hidden; }
 }
 #welcome-screen .w-cassette  { --r: -14deg; left: 4vw;   top: 52px;    height: 15vh; animation-delay: .5s; }
 #welcome-screen .w-dice-pair { --r: 8deg;   left: 3vw;   bottom: 52px; height: 24vh; animation-delay: .7s; }
-#welcome-screen .w-can       { --r: -12deg; right: 26vw; top: 7vh;     height: 26vh; animation-delay: 1.3s; }
+#welcome-screen .w-can       { --r: -12deg; right: 24vw; top: 12vh;    height: 24vh; animation-delay: 1.3s; }
 #welcome-screen .w-dice      { --r: -10deg; right: 7vw;  bottom: 9vh;  height: 17vh; animation-delay: .9s; }
 
 /* text */
