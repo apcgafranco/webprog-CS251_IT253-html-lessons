@@ -7,7 +7,7 @@
 
 body.locked { overflow: hidden; }
 
-/* ---------- Screen ---------- */
+/* Screen */
 #welcome-screen {
   position: fixed;
   inset: 0;
@@ -28,7 +28,7 @@ body.locked { overflow: hidden; }
 
 #welcome-screen.slide-out { transform: translateX(-100%); }
 
-/* thin beige frame */
+/* frame */
 #welcome-screen::before {
   content: "";
   position: absolute;
@@ -38,8 +38,7 @@ body.locked { overflow: hidden; }
   pointer-events: none;
 }
 
-/* ---------- Pictures ----------
-   "#welcome-screen .w-img" beats the global img rule in design.css. */
+/* imgs used */
 #welcome-screen .w-img {
   position: absolute;
   width: auto;
@@ -58,18 +57,17 @@ body.locked { overflow: hidden; }
 #welcome-screen .w-vinyl {
   right: -6vw;
   top: 50%;
-  height: 88vh;
-  margin-top: -44vh;
-  opacity: 0.95;
+  height: 84vh;
+  margin-top: -42vh;
+  filter: brightness(0.5) drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
   animation: spin 40s linear infinite, fadeIn 1.4s ease-out 0.2s both;
 }
-#welcome-screen .w-cassette  { --r: -14deg; left: 4vw;  top: 52px;    height: 15vh; animation-delay: .5s; }
-#welcome-screen .w-dice-pair { --r: 8deg;   left: 3vw;  bottom: 52px; height: 24vh; animation-delay: .7s; }
-#welcome-screen .w-dice      { --r: -10deg; right: 40vw; bottom: 9vh; height: 17vh; animation-delay: .9s; }
-#welcome-screen .w-lips      { --r: 6deg;   right: 6vw;  top: 50px;   height: 15vh; animation-delay: 1.1s; }
-#welcome-screen .w-can       { --r: -12deg; right: 33vw; top: 8vh;    height: 24vh; animation-delay: 1.3s; }
+#welcome-screen .w-cassette  { --r: -14deg; left: 4vw;   top: 52px;    height: 15vh; animation-delay: .5s; }
+#welcome-screen .w-dice-pair { --r: 8deg;   left: 3vw;   bottom: 52px; height: 24vh; animation-delay: .7s; }
+#welcome-screen .w-can       { --r: -12deg; right: 36vw; bottom: 8vh;  height: 30vh; animation-delay: 1.3s; }
+#welcome-screen .w-dice      { --r: -10deg; right: 7vw;  bottom: 9vh;  height: 17vh; animation-delay: .9s; }
 
-/* ---------- Text ---------- */
+/* text */
 .welcome-content {
   position: relative;
   z-index: 2;
@@ -124,7 +122,7 @@ body.locked { overflow: hidden; }
 }
 .welcome-sub b { color: var(--beige); }
 
-/* ---------- Button ---------- */
+/* Buttons */
 #welcomeBtn {
   display: inline-block;
   margin: 28px 0 0;
@@ -146,7 +144,7 @@ body.locked { overflow: hidden; }
   transform: translateY(-2px);
 }
 
-/* ---------- Animations ---------- */
+/* Visual Effects  */
 @keyframes slideInRight { from { transform: translateX(100vw); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -156,7 +154,7 @@ body.locked { overflow: hidden; }
   #welcome-screen .w-vinyl, .welcome-divider i { animation: none; }
 }
 
-/* ---------- Phones ---------- */
+/* Phone Layout */
 @media (max-width: 800px) {
   #welcome-screen { justify-content: center; text-align: center; padding: 0 6vw; }
   #welcome-screen .w-img { display: none; }

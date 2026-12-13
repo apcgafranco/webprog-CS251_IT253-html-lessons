@@ -18,7 +18,7 @@ class Student {
 const myStudent = new Student(me.name, 2024);
 document.getElementById("years").textContent = myStudent.yearsStudying();
 
-// "Know more" reveals one more line each click
+// "Know more" reveals more info
 let shown = 0;
 function knowMore() {
   const list = document.getElementById("know-list");

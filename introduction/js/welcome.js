@@ -1,14 +1,9 @@
-// If your picture folder is called "images" instead of "img", change this one line
-const IMG = "img/";
-
-// Edit the text here to change the welcome screen
 const welcomeHTML = `
   <div id="welcome-screen">
     <img class="w-img w-vinyl" src="${IMG}vinyl.png" alt="">
     <img class="w-img w-cassette" src="${IMG}cassette.png" alt="">
     <img class="w-img w-dice-pair" src="${IMG}dice-pair.png" alt="">
     <img class="w-img w-dice" src="${IMG}dice.png" alt="">
-    <img class="w-img w-lips" src="${IMG}lips.png" alt="">
     <img class="w-img w-can" src="${IMG}can.png" alt="">
 
     <div class="welcome-content">
