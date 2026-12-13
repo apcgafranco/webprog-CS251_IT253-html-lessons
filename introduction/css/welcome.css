@@ -63,9 +63,9 @@ body.locked { overflow: hidden; }
   animation: spin 40s linear infinite, fadeIn 1.4s ease-out 0.2s both;
 }
 #welcome-screen .w-cassette  { --r: -14deg; left: 4vw;   top: 52px;    height: 15vh; animation-delay: .5s; }
-#welcome-screen .w-dice-pair { --r: 8deg;   left: 3vw;   bottom: 52px; height: 24vh; animation-delay: .7s; }
+#welcome-screen .w-dice-pair { --r: 8deg;   left: 26vw;  bottom: 9vh;  height: 22vh; animation-delay: .7s; }
 #welcome-screen .w-can       { --r: -12deg; right: 32vw; top: 6vh;     height: 24vh; animation-delay: 1.3s; }
-#welcome-screen .w-dice      { --r: -10deg; left: 26vw;  right: auto;  bottom: 10vh; height: 17vh; animation-delay: .9s; }
+#welcome-screen .w-dice      { --r: -10deg; right: 7vw;  bottom: 9vh;  height: 17vh; animation-delay: .9s; }
 
 /* text */
 .welcome-content {
