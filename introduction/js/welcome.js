@@ -38,6 +38,29 @@ createApp({
       document.body.classList.add("locked");
     });
 
+    // Resources pop-up state
+    const resourcesOpen = ref(false);
+
+    const designImageLinks = [
+      "https://ph.pinterest.com/pin/1120763057295716008/",
+      "https://ph.pinterest.com/pin/709879960070263070/",
+      "https://ph.pinterest.com/pin/955607614712571791/",
+      "https://ph.pinterest.com/pin/996351117572795738/",
+      "https://ph.pinterest.com/pin/1082975041727979998/"
+    ];
+
+    const conceptDesignLink = "https://ph.pinterest.com/pin/1131036893955197721/";
+    const aiChatLink = "https://share.gemini.google/M9pPNybFyVQm";
+
+    function openResources() {
+      resourcesOpen.value = true;
+    }
+
+    function closeResources() {
+      resourcesOpen.value = false;
+    }
+
+    // Profile & "Know more" state
     const profile = ref({
       name: "Gian Franco",
       school: "Asia Pacific College",
@@ -64,6 +87,12 @@ createApp({
       isSlidingOut,
       welcomeImages,
       enterSite,
+      resourcesOpen,
+      designImageLinks,
+      conceptDesignLink,
+      aiChatLink,
+      openResources,
+      closeResources,
       profile,
       yearsStudying,
       visibleFacts,

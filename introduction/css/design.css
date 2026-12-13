@@ -22,6 +22,22 @@ img { display: block; max-width: 100%; }
 .topnav div:last-child a { margin: 0 0 0 30px; }
 .topnav a:hover { text-decoration: underline; }
 
+/* resources pop-up box */
+.res-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(20, 4, 4, 0.78); }
+.res-box { width: 100%; max-width: 520px; max-height: 82vh; overflow-y: auto; background: var(--beige); color: var(--text); border: 2px solid var(--maroon); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65); }
+.res-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; background: var(--maroon-dark); color: var(--beige); }
+.res-title { font-size: clamp(1.3rem, 3vw, 1.8rem); margin-bottom: 0; -webkit-text-stroke: 1.5px var(--beige-dark); }
+.res-close { padding: 2px 10px; min-height: 0; font-size: 1.3rem; line-height: 1.1; font-weight: 700; color: var(--beige); background: transparent; border: 1px solid var(--beige-dark); border-radius: 2px; }
+.res-close:hover:not(:disabled) { background: var(--beige); color: var(--maroon-dark); }
+.res-content { padding: 16px 18px 20px; font-size: .88rem; line-height: 1.5; }
+.res-label { margin: 14px 0 6px; font-family: var(--display); font-size: .85rem; color: var(--maroon-dark); text-transform: uppercase; }
+.res-label:first-child { margin-top: 0; }
+.res-content ul { list-style: none; margin: 0; padding: 0; }
+.res-content li { padding: 5px 0; border-bottom: 1px solid rgba(92, 0, 0, 0.16); word-break: break-all; }
+.res-content li:last-child { border-bottom: none; }
+.res-content a { color: var(--maroon); text-decoration: underline; }
+.res-content a:hover { color: var(--maroon-dark); }
+
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 45%, #3a0a0a, var(--ink) 70%); }
 .hero-photo { width: min(44vw, 440px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-top: -6vh; box-shadow: 0 0 0 clamp(14px, 2.2vw, 28px) var(--beige); filter: grayscale(1) contrast(1.1); }
 .hero-title { position: absolute; left: 50%; top: 62%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(2.4rem, 11.5vw, 10.5rem); text-transform: uppercase; letter-spacing: -.02em; color: #fff; mix-blend-mode: difference; z-index: 2; }
