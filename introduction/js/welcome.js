@@ -1,14 +1,20 @@
+// If your picture folder is called "images" instead of "img", change this one line
+const IMG = "img/";
+
 // Edit the text here to change the welcome screen
 const welcomeHTML = `
   <div id="welcome-screen">
-    <img class="welcome-hero" src="img/statue-back.jpg" alt="">
-    <img class="welcome-head" src="img/head-stipple.png" alt="">
-    <img class="welcome-helmet" src="img/helmet.png" alt="">
+    <img class="w-img w-vinyl" src="${IMG}vinyl.png" alt="">
+    <img class="w-img w-cassette" src="${IMG}cassette.png" alt="">
+    <img class="w-img w-dice-pair" src="${IMG}dice-pair.png" alt="">
+    <img class="w-img w-dice" src="${IMG}dice.png" alt="">
+    <img class="w-img w-lips" src="${IMG}lips.png" alt="">
+    <img class="w-img w-can" src="${IMG}can.png" alt="">
 
     <div class="welcome-content">
-      <p class="welcome-small">Hello there!</p>
+      <p class="welcome-small">Press play</p>
       <h1>Welcome to my page</h1>
-      <div class="welcome-divider"></div>
+      <div class="welcome-divider"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="welcome-sub">I'm <b>Gian Franco</b>, a Computer Science student at Asia Pacific College. Come take a look around.</p>
       <button type="button" id="welcomeBtn">Welcome</button>
     </div>
