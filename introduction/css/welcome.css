@@ -24,7 +24,10 @@ body.locked {
   overflow: hidden;
   font-family: Georgia, "Times New Roman", serif;
   color: var(--beige);
-  background: radial-gradient(circle at 72% 45%, #4a0d0d 0%, #200606 50%, #0e0202 100%);
+  background:
+    radial-gradient(ellipse at 74% 48%, rgba(245, 240, 225, 0.22) 0%, rgba(245, 240, 225, 0) 55%),
+    radial-gradient(ellipse at 12% 90%, rgba(230, 220, 195, 0.10) 0%, rgba(230, 220, 195, 0) 45%),
+    radial-gradient(circle at 72% 45%, #5a1010 0%, #2a0808 50%, #120303 100%);
   transition: transform 0.9s ease-in-out;
 }
 
@@ -32,30 +35,14 @@ body.locked {
   transform: translateX(-100%);
 }
 
-/* Greek key bands, top and bottom */
-#welcome-screen::before,
-#welcome-screen::after {
+/* Thin beige frame inset from the edges */
+#welcome-screen::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 36px;
+  inset: 22px;
   z-index: 3;
-  background-color: var(--maroon-dark);
-  background-image: var(--greek-key);
-  background-repeat: repeat-x;
-  background-position: center;
-  background-size: auto 24px;
-}
-
-#welcome-screen::before {
-  top: 0;
-  border-bottom: 2px solid var(--maroon);
-}
-
-#welcome-screen::after {
-  bottom: 0;
-  border-top: 2px solid var(--maroon);
+  border: 1px solid rgba(230, 220, 195, 0.45);
+  pointer-events: none;
 }
 
 /* ---------- Images ----------
@@ -80,7 +67,8 @@ body.locked {
   object-fit: cover;
   object-position: center;
   mix-blend-mode: screen;
-  opacity: 0.9;
+  filter: brightness(1.15);
+  opacity: 0.95;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 35%, #000 75%, transparent 100%);
           mask-image: linear-gradient(to right, transparent 0%, #000 35%, #000 75%, transparent 100%);
   animation: fadeIn 1.6s ease-out 0.3s both;
@@ -92,7 +80,7 @@ body.locked {
   width: auto;
   height: 24vh;
   max-height: 220px;
-  opacity: 0.16;
+  opacity: 0.32;
   filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.6));
 }
 
@@ -102,7 +90,7 @@ body.locked {
   width: auto;
   height: 22vh;
   max-height: 200px;
-  opacity: 0.3;
+  opacity: 0.5;
   filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.7));
 }
 
@@ -128,10 +116,11 @@ body.locked {
   font-size: 3em;
   line-height: 1.15;
   color: var(--beige);
+  text-shadow: 0 2px 18px rgba(245, 240, 225, 0.25);
 }
 
 .welcome-divider {
-  width: 150px;
+  width: 144px;
   height: 14px;
   margin-bottom: 18px;
   background-image: var(--greek-key);
@@ -159,8 +148,8 @@ body.locked {
   font-family: inherit;
   font-size: 1.05em;
   letter-spacing: 1px;
-  color: var(--beige);
-  background: var(--maroon);
+  color: var(--maroon-dark);
+  background: var(--beige);
   border: 2px solid var(--beige-dark);
   border-radius: 2px;
   cursor: pointer;
@@ -169,8 +158,8 @@ body.locked {
 }
 
 #welcomeBtn:hover {
-  background: var(--beige);
-  color: var(--maroon);
+  background: var(--maroon);
+  color: var(--beige);
   transform: translateY(-2px);
 }
 
@@ -182,7 +171,7 @@ body.locked {
 
 @keyframes fadeIn {
   from { opacity: 0; }
-  to   { opacity: 0.9; }
+  to   { opacity: 0.95; }
 }
 
 /* ---------- Phones / narrow screens ---------- */
