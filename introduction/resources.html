@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resources - Franco, Gian Luis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/design.css?v=1">
+  <link rel="stylesheet" href="css/resources.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js" defer></script>
+  <script src="js/resources.js" defer></script>
+</head>
+
+<body>
+  <div id="resources-app">
+    <nav class="topnav">
+      <div>
+        <a href="index.html#education">education</a>
+        <a href="index.html#course">course</a>
+        <a href="index.html#experience">experience</a>
+      </div>
+      <div>
+        <a href="index.html#hobbies">hobbies</a>
+        <a href="index.html#goals">goals</a>
+        <a href="index.html#socials">socials</a>
+        <a href="resources.html">resources</a>
+      </div>
+    </nav>
+
+    <main class="resources-page">
+      <section class="block light resources-card">
+        <div class="resources-top">
+          <h1 class="outline">Resources</h1>
+          <button type="button" class="toggle-all-btn" @click="toggleAll">
+            {{ allExpanded ? "Collapse All" : "Expand All" }}
+          </button>
+        </div>
+
+        <div
+          v-for="(group, index) in groups"
+          :key="group.title"
+          class="resources-group"
+          :class="{ 'is-open': group.open }"
+        >
+          <button
+            type="button"
+            class="group-header"
+            :aria-expanded="group.open"
+            @click="toggleGroup(index)"
+          >
+            <span>{{ group.title }}</span>
+            <span class="group-icon">{{ group.open ? "−" : "+" }}</span>
+          </button>
+
+          <ul v-show="group.open" class="group-list">
+            <li v-for="url in group.links" :key="url" class="link-row">
+              <a :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a>
+              <button
+                type="button"
+                class="copy-btn"
+                @click="copyLink(url)"
+              >
+                {{ copiedUrl === url ? "Copied!" : "Copy" }}
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="resources-back">
+          <a class="social-btn" href="index.html">Back to Home</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
