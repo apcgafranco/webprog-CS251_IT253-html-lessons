@@ -3,8 +3,8 @@ const welcomeHTML = `
   <div id="welcome-screen">
     <div class="welcome-content">
       <p class="welcome-small">Hello there!</p>
-      <h1>Welcome to my page</h1>
-      <p>I'm <b>Gian Franco</b>, a Computer Science student. Come take a look around.</p>
+      <h1><span class="streak">Welcome to my page</span></h1>
+      <p class="welcome-sub">I'm <b>Gian Franco</b>, a Computer Science student at Asia Pacific College. Come take a look around.</p>
       <button type="button" id="welcomeBtn">Welcome</button>
     </div>
   </div>
