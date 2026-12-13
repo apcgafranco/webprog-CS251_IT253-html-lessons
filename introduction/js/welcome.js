@@ -1,103 +1,225 @@
-const { createApp, ref, computed, onMounted } = Vue;
+document.addEventListener("DOMContentLoaded", () => {
+  const welcomeScreen = document.getElementById("welcome-screen");
+  const welcomeBtn = document.getElementById("welcomeBtn");
 
-const IMG = "img/";
-
-class Student {
-  constructor(name, startYear) {
-    this.name = name;
-    this.startYear = startYear;
+  if (welcomeScreen) {
+    document.body.classList.add("locked");
   }
-  yearsStudying() {
-    return new Date().getFullYear() - this.startYear;
-  }
-}
 
-createApp({
-  setup() {
-    const showWelcome = ref(true);
-    const isSlidingOut = ref(false);
-
-    const welcomeImages = [
-      { className: "w-vinyl", src: `${IMG}vinyl.png` },
-      { className: "w-cassette", src: `${IMG}cassette.png` },
-      { className: "w-dice-pair", src: `${IMG}dice-pair.png` },
-      { className: "w-dice", src: `${IMG}dice.png` },
-      { className: "w-can", src: `${IMG}can.png` }
-    ];
-
-    function enterSite() {
-      isSlidingOut.value = true;
+  if (welcomeScreen && welcomeBtn) {
+    welcomeBtn.addEventListener("click", () => {
+      welcomeScreen.classList.add("slide-out");
       setTimeout(() => {
-        showWelcome.value = false;
-        isSlidingOut.value = false;
+        welcomeScreen.style.display = "none";
         document.body.classList.remove("locked");
       }, 900);
-    }
-
-    onMounted(() => {
-      document.body.classList.add("locked");
     });
+  }
 
-    // Resources pop-up state
-    const resourcesOpen = ref(false);
+  // Resources pop-up
+  const openResourcesBtn = document.getElementById("openResourcesBtn");
+  const closeResourcesBtn = document.getElementById("closeResourcesBtn");
+  const resourcesModal = document.getElementById("resourcesModal");
 
-    const designImageLinks = [
-      "https://ph.pinterest.com/pin/1120763057295716008/",
-      "https://ph.pinterest.com/pin/709879960070263070/",
-      "https://ph.pinterest.com/pin/955607614712571791/",
-      "https://ph.pinterest.com/pin/996351117572795738/",
-      "https://ph.pinterest.com/pin/1082975041727979998/"
-    ];
-
-    const conceptDesignLink = "https://ph.pinterest.com/pin/1131036893955197721/";
-    const aiChatLink = "https://share.gemini.google/M9pPNybFyVQm";
-
-    function openResources() {
-      resourcesOpen.value = true;
-    }
-
-    function closeResources() {
-      resourcesOpen.value = false;
-    }
-
-    // Profile & "Know more" state
-    const profile = ref({
-      name: "Gian Franco",
-      school: "Asia Pacific College",
-      course: "Computer Science",
-      startYear: 2024,
-      facts: ["Hobbies: Gym", "Likes: Music", "Likes: Lifting", "Likes: Boxing"]
+  if (openResourcesBtn && resourcesModal) {
+    openResourcesBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      resourcesModal.hidden = false;
     });
+  }
 
-    const shownCount = ref(0);
-    const student = new Student(profile.value.name, profile.value.startYear);
+  if (closeResourcesBtn && resourcesModal) {
+    closeResourcesBtn.addEventListener("click", () => {
+      resourcesModal.hidden = true;
+    });
+  }
 
-    const yearsStudying = computed(() => student.yearsStudying());
-    const visibleFacts = computed(() => profile.value.facts.slice(0, shownCount.value));
-    const allFactsShown = computed(() => shownCount.value >= profile.value.facts.length);
-
-    function revealNextFact() {
-      if (!allFactsShown.value) {
-        shownCount.value += 1;
+  if (resourcesModal) {
+    resourcesModal.addEventListener("click", (e) => {
+      if (e.target === resourcesModal) {
+        resourcesModal.hidden = true;
       }
+    });
+  }
+
+  const knowBtn = document.getElementById("knowBtn");
+  const knowList = document.getElementById("know-list");
+  const facts = ["Hobbies: Gym", "Likes: Music", "Likes: Lifting", "Likes: Boxing"];
+  let idx = 0;
+
+  if (knowBtn && knowList) {
+    knowBtn.addEventListener("click", () => {
+      if (idx < facts.length) {
+        knowList.innerHTML += `<li>${facts[idx]}</li>`;
+        idx++;
+      }
+      if (idx >= facts.length) {
+        knowBtn.textContent = "That's me";
+        knowBtn.disabled = true;
+      }
+    });
+  }
+});
+
+// Vue Component 1: Picture Gallery
+const { createApp, ref, computed } = Vue;
+
+const GalleryComponent = {
+  props: {
+    photos: {
+      type: Array,
+      required: true
+    }
+  },
+  setup(props) {
+    const selectedCategory = ref("All");
+    const categories = computed(() => {
+      const unique = new Set(props.photos.map((p) => p.category));
+      return ["All", ...unique];
+    });
+
+    const filteredPhotos = computed(() => {
+      if (selectedCategory.value === "All") return props.photos;
+      return props.photos.filter((p) => p.category === selectedCategory.value);
+    });
+
+    return {
+      selectedCategory,
+      categories,
+      filteredPhotos
+    };
+  },
+  template: `
+    <section id="gallery" class="block dark">
+      <h2 class="outline">Gallery</h2>
+      <div class="gallery-filters">
+        <button
+          v-for="cat in categories"
+          :key="cat"
+          type="button"
+          class="filter-btn"
+          :class="{ active: selectedCategory === cat }"
+          @click="selectedCategory = cat"
+        >
+          {{ cat }}
+        </button>
+      </div>
+      <div class="gallery">
+        <figure v-for="photo in filteredPhotos" :key="photo.src" class="gallery-item">
+          <img :src="photo.src" :alt="photo.caption">
+          <figcaption>{{ photo.caption }}</figcaption>
+        </figure>
+      </div>
+    </section>
+  `
+};
+
+const galleryApp = createApp({
+  setup() {
+    const photos = ref([
+      { src: "gym.jpeg", caption: "Me at the gym", category: "Gym" },
+      { src: "movie.jpeg", caption: "In the Movies", category: "Lifestyle" },
+      { src: "music.jpeg", caption: "Listening to Music", category: "Music" }
+    ]);
+    return { photos };
+  }
+});
+galleryApp.component("gallery-component", GalleryComponent);
+galleryApp.mount("#gallery-app");
+
+// Vue Component 2: Survey / Comments / Guestbook
+const GuestbookComponent = {
+  setup() {
+    const name = ref("");
+    const vibeRating = ref("5 - Awesome");
+    const favoriteSection = ref("Hobbies");
+    const comment = ref("");
+    const entries = ref([
+      {
+        name: "Alex",
+        vibeRating: "5 - Awesome",
+        favoriteSection: "Hobbies",
+        comment: "Clean maroon and beige theme, love the vinyl welcome screen!"
+      }
+    ]);
+
+    function submitEntry() {
+      const trimmedName = name.value.trim();
+      const trimmedComment = comment.value.trim();
+      if (!trimmedName || !trimmedComment) return;
+
+      entries.value.unshift({
+        name: trimmedName,
+        vibeRating: vibeRating.value,
+        favoriteSection: favoriteSection.value,
+        comment: trimmedComment
+      });
+
+      name.value = "";
+      comment.value = "";
     }
 
     return {
-      showWelcome,
-      isSlidingOut,
-      welcomeImages,
-      enterSite,
-      resourcesOpen,
-      designImageLinks,
-      conceptDesignLink,
-      aiChatLink,
-      openResources,
-      closeResources,
-      profile,
-      yearsStudying,
-      visibleFacts,
-      allFactsShown,
-      revealNextFact
+      name,
+      vibeRating,
+      favoriteSection,
+      comment,
+      entries,
+      submitEntry
     };
-  }
-}).mount("#app");
+  },
+  template: `
+    <section id="guestbook" class="block light">
+      <h2 class="outline">Guestbook & Survey</h2>
+      <div class="guestbook-grid">
+        <form class="guestbook-form" @submit.prevent="submitEntry">
+          <label>
+            Name
+            <input type="text" v-model="name" placeholder="Your name" required>
+          </label>
+
+          <label>
+            Site Vibe Rating
+            <select v-model="vibeRating">
+              <option>5 - Awesome</option>
+              <option>4 - Cool</option>
+              <option>3 - Good</option>
+            </select>
+          </label>
+
+          <label>
+            Favorite Part
+            <select v-model="favoriteSection">
+              <option>Welcome Screen</option>
+              <option>About Me</option>
+              <option>Hobbies</option>
+              <option>Gallery</option>
+            </select>
+          </label>
+
+          <label>
+            Comment / Message
+            <textarea rows="3" v-model="comment" placeholder="Leave a note or feedback..." required></textarea>
+          </label>
+
+          <button type="submit" class="guestbook-submit">Post Entry</button>
+        </form>
+
+        <div class="guestbook-entries">
+          <h3>Recent Entries ({{ entries.length }})</h3>
+          <article v-for="(entry, i) in entries" :key="i" class="guestbook-card">
+            <div class="guestbook-meta">
+              <strong>{{ entry.name }}</strong>
+              <span>{{ entry.vibeRating }} · {{ entry.favoriteSection }}</span>
+            </div>
+            <p>{{ entry.comment }}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  `
+};
+
+const guestbookApp = createApp({});
+guestbookApp.component("guestbook-component", GuestbookComponent);
+guestbookApp.mount("#guestbook-app");

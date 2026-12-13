@@ -11,183 +11,155 @@
 </head>
 
 <body>
-  <div id="app">
-    <div
-      v-show="showWelcome"
-      id="welcome-screen"
-      :class="{ 'slide-out': isSlidingOut }"
-    >
-      <img
-        v-for="(item, i) in welcomeImages"
-        :key="i"
-        :class="['w-img', item.className]"
-        :src="item.src"
-        alt=""
-      >
+  <div id="welcome-screen">
+    <img class="w-img w-vinyl" src="img/vinyl.png" alt="">
+    <img class="w-img w-cassette" src="img/cassette.png" alt="">
+    <img class="w-img w-dice-pair" src="img/dice-pair.png" alt="">
+    <img class="w-img w-can" src="img/can.png" alt="">
+    <img class="w-img w-dice" src="img/dice.png" alt="">
 
-      <div class="welcome-content">
-        <p class="welcome-small">Press play</p>
-        <h1>Welcome to my page</h1>
-        <div class="welcome-divider"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="welcome-sub">I'm <b>{{ profile.name }}</b>, a {{ profile.course }} student at {{ profile.school }}. Come take a look around.</p>
-        <button type="button" id="welcomeBtn" @click="enterSite">Welcome</button>
-      </div>
+    <div class="welcome-content">
+      <p class="welcome-small">Press play</p>
+      <h1>Welcome to my page</h1>
+      <div class="welcome-divider"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="welcome-sub">I'm <b>Gian Franco</b>, a Computer Science student at Asia Pacific College. Come take a look around.</p>
+      <button type="button" id="welcomeBtn">Welcome</button>
     </div>
-
-    <nav class="topnav">
-      <div>
-        <a href="#education">education</a>
-        <a href="#course">course</a>
-        <a href="#experience">experience</a>
-      </div>
-      <div>
-        <a href="#hobbies">hobbies</a>
-        <a href="#goals">goals</a>
-        <a href="#socials">socials</a>
-        <a href="#resources" @click.prevent="openResources">resources</a>
-      </div>
-    </nav>
-
-    <!-- Resources Pop-up Box -->
-    <div
-      v-show="resourcesOpen"
-      class="res-backdrop"
-      @click.self="closeResources"
-    >
-      <div class="res-box" role="dialog" aria-modal="true" aria-labelledby="resHeading">
-        <div class="res-top">
-          <h2 id="resHeading" class="res-title">Resources:</h2>
-          <button
-            type="button"
-            class="res-close"
-            aria-label="Close resources"
-            @click="closeResources"
-          >X</button>
-        </div>
-
-        <div class="res-content">
-          <p class="res-label">Images Used for Designs:</p>
-          <ul>
-            <li v-for="url in designImageLinks" :key="url">
-              <a :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a>
-            </li>
-          </ul>
-
-          <p class="res-label">Concept Website Design Idea:</p>
-          <ul>
-            <li>
-              <a :href="conceptDesignLink" target="_blank" rel="noopener noreferrer">{{ conceptDesignLink }}</a>
-            </li>
-          </ul>
-
-          <p class="res-label">AI Chat:</p>
-          <ul>
-            <li>
-              <a :href="aiChatLink" target="_blank" rel="noopener noreferrer">{{ aiChatLink }}</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <header id="page" class="hero">
-      <div class="vinyl v1"></div>
-      <img class="hero-photo" src="me.jpg" alt="Photo of me">
-      <h1 class="hero-title">Gian Franco</h1>
-      <p class="hero-blurb">Computer Science student at Asia Pacific College. I love coding and figuring out ways to create new things.</p>
-      <aside class="know">
-        <h3>Know me?</h3>
-        <button
-          type="button"
-          :disabled="allFactsShown"
-          @click="revealNextFact"
-        >
-          {{ allFactsShown ? "That's me" : "Know more" }}
-        </button>
-        <ul id="know-list">
-          <li v-for="(fact, index) in visibleFacts" :key="index">
-            {{ fact }}
-          </li>
-        </ul>
-      </aside>
-    </header>
-
-    <section id="aboutme" class="split light">
-      <img src="movie.jpeg" alt="In the Movies">
-      <div class="panel">
-        <h2 class="outline">About me</h2>
-        <p>Hey! My name is <span class="highlight">Gian Franco</span>, I am a COMPSCI student from the school <a href="https://www.apc.edu.ph" target="_blank">APC</a>. I love coding and figuring out ways to create new things.</p>
-        <p>I've been in college for <b>{{ yearsStudying }}</b> year(s).</p>
-        <h3>Facts</h3>
-        <ul>
-          <li>I have a beautiful Girlfriend</li>
-          <li>PND till death</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="education" class="block dark">
-      <h2 class="outline">Education</h2>
-      <table>
-        <tr><th>Level</th><th>School</th></tr>
-        <tr><td>Middle School to High School</td><td>Maddalena Starace School</td></tr>
-        <tr><td>Senior High School</td><td>Asia Pacific College</td></tr>
-        <tr><td>College</td><td>Asia Pacific College</td></tr>
-      </table>
-      <h3>Achievements</h3>
-      <ul><li>Honors in High School</li></ul>
-    </section>
-
-    <section class="duo light">
-      <div id="course">
-        <h2 class="outline">Course</h2>
-        <p class="statement">Computer Science</p>
-      </div>
-      <div id="experience">
-        <h2 class="outline">IT Experience</h2>
-        <ol class="nums">
-          <li>Coded games</li>
-          <li>Created a few sites</li>
-          <li>Created apps</li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="hobbies" class="split dark rev">
-      <div class="vinyl v2"></div>
-      <div class="panel">
-        <h2 class="outline">Hobbies</h2>
-        <ol class="nums">
-          <li>Gym</li>
-          <li>Playing the guitar</li>
-          <li>Boxing</li>
-          <li>Muay Thai</li>
-        </ol>
-      </div>
-      <img src="music.jpeg" alt="Listening to Music">
-    </section>
-
-    <section id="goals" class="block light">
-      <h2 class="outline">Goals</h2>
-      <p class="statement">To become successful and live life to the fullest while being happy and fulfilled with how I am and how I live.</p>
-    </section>
-
-    <section id="gallery" class="block dark">
-      <h2 class="outline">Gallery</h2>
-      <div class="gallery">
-        <img src="gym.jpeg" alt="Me at the gym">
-        <img src="movie.jpeg" alt="In the Movies">
-        <img src="music.jpeg" alt="Listening to Music">
-      </div>
-    </section>
-
-    <footer id="socials" class="block foot">
-      <h2 class="outline">Find me online</h2>
-      <div class="social-links">
-        <a class="social-btn" href="https://www.instagram.com/gianluiis_/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="social-btn" href="https://open.spotify.com/user/316j7vspgasvuxfdpr57xjaixsfq" target="_blank" rel="noopener noreferrer">Spotify</a>
-      </div>
-    </footer>
   </div>
+
+  <nav class="topnav">
+    <div>
+      <a href="#education">education</a>
+      <a href="#course">course</a>
+      <a href="#experience">experience</a>
+    </div>
+    <div>
+      <a href="#hobbies">hobbies</a>
+      <a href="#goals">goals</a>
+      <a href="#gallery">gallery</a>
+      <a href="#guestbook">guestbook</a>
+      <a href="#socials">socials</a>
+      <a href="#resources" id="openResourcesBtn">resources</a>
+    </div>
+  </nav>
+
+  <!-- Resources Pop-up Box -->
+  <div id="resourcesModal" class="res-backdrop" hidden>
+    <div class="res-box" role="dialog" aria-modal="true" aria-labelledby="resHeading">
+      <div class="res-top">
+        <h2 id="resHeading" class="res-title">Resources:</h2>
+        <button type="button" id="closeResourcesBtn" class="res-close" aria-label="Close resources">X</button>
+      </div>
+      <div class="res-content">
+        <p class="res-label">Images Used for Designs:</p>
+        <ul>
+          <li><a href="https://ph.pinterest.com/pin/1120763057295716008/" target="_blank" rel="noopener noreferrer">https://ph.pinterest.com/pin/1120763057295716008/</a></li>
+          <li><a href="https://ph.pinterest.com/pin/709879960070263070/" target="_blank" rel="noopener noreferrer">https://ph.pinterest.com/pin/709879960070263070/</a></li>
+          <li><a href="https://ph.pinterest.com/pin/955607614712571791/" target="_blank" rel="noopener noreferrer">https://ph.pinterest.com/pin/955607614712571791/</a></li>
+          <li><a href="https://ph.pinterest.com/pin/996351117572795738/" target="_blank" rel="noopener noreferrer">https://ph.pinterest.com/pin/996351117572795738/</a></li>
+          <li><a href="https://ph.pinterest.com/pin/1082975041727979998/" target="_blank" rel="noopener noreferrer">https://ph.pinterest.com/pin/1082975041727979998/</a></li>
+        </ul>
+
+        <p class="res-label">Concept Website Design Idea:</p>
+        <ul>
+          <li><a href="https://ph.pinterest.com/pin/1131036893955197721/" target="_blank" rel="noopener noreferrer">https://ph.pinterest.com/pin/1131036893955197721/</a></li>
+        </ul>
+
+        <p class="res-label">AI Chat:</p>
+        <ul>
+          <li><a href="https://share.gemini.google/M9pPNybFyVQm" target="_blank" rel="noopener noreferrer">https://share.gemini.google/M9pPNybFyVQm</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <header id="page" class="hero">
+    <div class="vinyl v1"></div>
+    <img class="hero-photo" src="me.jpg" alt="Photo of me">
+    <h1 class="hero-title">Gian Franco</h1>
+    <p class="hero-blurb">Computer Science student at Asia Pacific College. I love coding and figuring out ways to create new things.</p>
+    <aside class="know">
+      <h3>Know me?</h3>
+      <button type="button" id="knowBtn">Know more</button>
+      <ul id="know-list"></ul>
+    </aside>
+  </header>
+
+  <section id="aboutme" class="split light">
+    <img src="movie.jpeg" alt="In the Movies">
+    <div class="panel">
+      <h2 class="outline">About me</h2>
+      <p>Hey! My name is <span class="highlight">Gian Franco</span>, I am a COMPSCI student from the school <a href="https://www.apc.edu.ph" target="_blank">APC</a>. I love coding and figuring out ways to create new things.</p>
+      <h3>Facts</h3>
+      <ul>
+        <li>I have a beautiful Girlfriend</li>
+        <li>PND till death</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="education" class="block dark">
+    <h2 class="outline">Education</h2>
+    <table>
+      <tr><th>Level</th><th>School</th></tr>
+      <tr><td>Middle School to High School</td><td>Maddalena Starace School</td></tr>
+      <tr><td>Senior High School</td><td>Asia Pacific College</td></tr>
+      <tr><td>College</td><td>Asia Pacific College</td></tr>
+    </table>
+    <h3>Achievements</h3>
+    <ul><li>Honors in High School</li></ul>
+  </section>
+
+  <section class="duo light">
+    <div id="course">
+      <h2 class="outline">Course</h2>
+      <p class="statement">Computer Science</p>
+    </div>
+    <div id="experience">
+      <h2 class="outline">IT Experience</h2>
+      <ol class="nums">
+        <li>Coded games</li>
+        <li>Created a few sites</li>
+        <li>Created apps</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="hobbies" class="split dark rev">
+    <div class="vinyl v2"></div>
+    <div class="panel">
+      <h2 class="outline">Hobbies</h2>
+      <ol class="nums">
+        <li>Gym</li>
+        <li>Playing the guitar</li>
+        <li>Boxing</li>
+        <li>Muay Thai</li>
+      </ol>
+    </div>
+    <img src="music.jpeg" alt="Listening to Music">
+  </section>
+
+  <section id="goals" class="block light">
+    <h2 class="outline">Goals</h2>
+    <p class="statement">To become successful and live life to the fullest while being happy and fulfilled with how I am and how I live.</p>
+  </section>
+
+  <!-- Vue App 1: Picture Gallery -->
+  <div id="gallery-app">
+    <gallery-component :photos="photos"></gallery-component>
+  </div>
+
+  <!-- Vue App 2: Survey / Comments / Guestbook -->
+  <div id="guestbook-app">
+    <guestbook-component></guestbook-component>
+  </div>
+
+  <footer id="socials" class="block foot">
+    <h2 class="outline">Find me online</h2>
+    <div class="social-links">
+      <a class="social-btn" href="https://www.instagram.com/gianluiis_/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="social-btn" href="https://open.spotify.com/user/316j7vspgasvuxfdpr57xjaixsfq" target="_blank" rel="noopener noreferrer">Spotify</a>
+    </div>
+  </footer>
 </body>
 </html>
